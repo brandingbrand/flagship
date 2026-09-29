@@ -2964,7 +2964,7 @@ __metadata:
     prettier: "npm:^3.1.1"
     react: "npm:19.2.3"
     react-native: "npm:^0.87.0"
-    react-native-safe-area-context: "npm:^5.6.2"
+    react-native-safe-area-context: "npm:^5.8.0"
     react-native-sensitive-info: "npm:^5.6.2"
     turbo: "npm:^1.0.0"
   languageName: unknown
@@ -16707,16 +16707,6 @@ __metadata:
     react-native-windows:
       optional: true
   checksum: 10c0/af2a27a76fe3a866b8e33b1f5b049965110fc0f840df71c02422b2b4be3abc3f70c8ef4af6c97137098913f9c62bd07274202a5da76f6f73a746071e67a87c3f
-  languageName: node
-  linkType: hard
-
-"react-native-safe-area-context@npm:^5.6.2":
-  version: 5.6.2
-  resolution: "react-native-safe-area-context@npm:5.6.2"
-  peerDependencies:
-    react: "*"
-    react-native: "*"
-  checksum: 10c0/3c8df21a1dbac83116b9c9bd5d20b7c1bb7649ecef44a111af6fb6b237241f5f4d692189eec30a69f5701b857249257da3621b9e17165460a2bb71faac7b92ae
   languageName: node
   linkType: hard
 
