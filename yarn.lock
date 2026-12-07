@@ -2820,7 +2820,7 @@ __metadata:
     typescript: "npm:^5.3.3"
   peerDependencies:
     "@brandingbrand/code-cli-kit": ^14.0.0
-    react-native-permissions: ^5.6.2
+    react-native-permissions: ^4.0.0 || ^5.0.0
   languageName: unknown
   linkType: soft
 

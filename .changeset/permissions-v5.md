@@ -1,7 +1,7 @@
 ---
-"@brandingbrand/code-plugin-permissions": major
+"@brandingbrand/code-plugin-permissions": minor
 ---
 
-require react-native-permissions 5.6
+support react-native-permissions 5.x
 
-The plugin's setup script call is unchanged. 5.6.2 is the release that covers React Native 0.85 through 0.87.
+Peer range widened to 4.x and 5.x. Setup script call unchanged. Use 5.6.2+ for React Native 0.85+.
