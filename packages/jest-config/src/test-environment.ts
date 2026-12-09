@@ -112,9 +112,16 @@ export default class CustomEnvironment extends TestEnvironment {
       'android',
       reactNativeVersion as string,
     );
-    const supportFiles = getTemplatePath(
+    // Resolve per platform, matching plugin-transform-template: a version may
+    // carry supporting files for one platform only (0.85 has ios, not android).
+    const iosSupportFiles = getTemplatePath(
       'supporting-files',
-      undefined,
+      'ios',
+      reactNativeVersion as string,
+    );
+    const androidSupportFiles = getTemplatePath(
+      'supporting-files',
+      'android',
       reactNativeVersion as string,
     );
 
@@ -125,7 +132,8 @@ export default class CustomEnvironment extends TestEnvironment {
     // Copy template files to the temporary directory
     await fse.copy(ios, path.resolve(dir, 'ios'));
     await fse.copy(android, path.resolve(dir, 'android'));
-    await fse.copy(supportFiles, dir);
+    await fse.copy(iosSupportFiles, path.resolve(dir, 'ios'));
+    await fse.copy(androidSupportFiles, path.resolve(dir, 'android'));
 
     // Create a package.json file in the temporary directory
     // This is necessary for some code-cli-kit tools which read the project package.json
