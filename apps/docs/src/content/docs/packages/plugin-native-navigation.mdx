@@ -2,10 +2,14 @@
 title: plugin-native-navigation
 ---
 
+:::danger[Deprecated]
+Deprecated in Flagship Code v15 and removed in v16. Migrate to [plugin-react-navigation](/packages/plugin-react-navigation).
+:::
+
 The "plugin-native-navigation" package serves as an indispensable plugin within the Flagship Code ecosystem, meticulously engineered to facilitate the seamless generation of native code in adherence to the stringent native code requirements imposed by `react-native-navigation`. This plugin is strategically crafted to alleviate the complexities associated with maintaining compliance, ensuring smooth integration with `react-native-navigation`. Notably, the package includes `react-native-navigation` as a peer dependency, acknowledging React Native's prerequisite for linked native packages to be dependencies in the root project's `package.json`. This design decision ensures compatibility and facilitates seamless integration, allowing developers to leverage the full potential of `react-native-navigation` while adhering to best practices in React Native development.
 
 :::caution
-This plugin operates under the assumption that you are utilizing `react-native-navigation` as your navigation stack.
+This plugin operates under the assumption that you are utilizing `react-native-navigation` as your navigation stack. It requires `react-native-navigation` `8.6.3` or newer (the first release supporting React Native 0.82).
 :::
 
 ## Install
@@ -58,7 +62,7 @@ Your package.json should now be updated, `@brandingbrand/code-plugin-native-navi
   "author": "Your Name <email@example.com>",
   "dependencies": {
     "react": "^18.2.0",
-    "react-native": "~0.72.0"
+    "react-native": "^0.82.0"
   },
   "dependencies": {
     "react-native-navigation": "7.37.2"

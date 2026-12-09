@@ -1,5 +1,5 @@
 /**
- * @jest-environment-options {"requireTemplate": true, "reactNativeVersion": "0.73", "fixtures": "fixtures/rnscreens-4.0"}
+ * @jest-environment-options {"requireTemplate": true, "fixtures": "fixtures/rnscreens-4.0"}
  */
 
 /// <reference types="@brandingbrand/code-jest-config" />

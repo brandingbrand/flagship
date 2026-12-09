@@ -1,8 +1,6 @@
 import * as version from '../version';
 
-import path072 from './0.72';
-import path073 from './0.73';
-import path077 from './0.77';
+import path082 from './0.82';
 
 /**
  * A version-aware path module that provides filesystem path utilities specific to React Native versions.
@@ -10,11 +8,7 @@ import path077 from './0.77';
  * React Native version.
  *
  * @remarks
- * The path utilities vary between React Native versions due to structural changes in the framework.
- * For example:
- * - 0.72.x uses Java files for Android
- * - 0.73.x introduces Kotlin files for Android
- * - 0.77.x updates iOS AppDelegate to Swift
+ * 0.82 is the base: Kotlin on Android, Swift AppDelegate on iOS.
  *
  * @example
  * ```ts
@@ -30,7 +24,5 @@ import path077 from './0.77';
  * @returns A version-specific path module with platform-specific utilities
  */
 export default version.select({
-  '0.72': path072,
-  '0.73': path073,
-  '0.77': path077,
-}) as typeof path072;
+  '0.82': path082,
+}) as typeof path082;

@@ -2,18 +2,18 @@ import {
   type BuildConfig,
   type PrebuildOptions,
   definePlugin,
-  version,
+  logger,
 } from '@brandingbrand/code-cli-kit';
 
-import {ios as ios72} from './ios/0.72';
-import {ios as ios77} from './ios/0.77';
-import {android as android72} from './android/0.72';
-import {android as android73} from './android/0.73';
-import {android as android74} from './android/0.74';
-import {android as android77} from './android/0.77';
+import {ios} from './ios';
+import {android} from './android';
+
+const DEPRECATION_MESSAGE =
+  '@brandingbrand/code-plugin-native-navigation is deprecated and will be removed in Flagship Code v16; migrate to @brandingbrand/code-plugin-react-navigation';
 
 /**
  * Defines a plugin with functions for both iOS and Android platforms.
+ * @deprecated Removed in Flagship Code v16; use @brandingbrand/code-plugin-react-navigation.
  * @alias module:Plugin
  * @param {BuildConfig} build - The build configuration object.
  * @param {PrebuildOptions} options - The options object.
@@ -29,12 +29,9 @@ export default definePlugin({
     build: BuildConfig,
     options: PrebuildOptions,
   ): Promise<void> {
-    const pluginIOS = version.select({
-      '0.72': ios72,
-      '0.77': ios77,
-    });
+    logger.warn(DEPRECATION_MESSAGE);
 
-    return pluginIOS(build, options);
+    return ios(build, options);
   },
 
   /**
@@ -47,13 +44,8 @@ export default definePlugin({
     build: BuildConfig,
     options: PrebuildOptions,
   ): Promise<void> {
-    const pluginAndroid = version.select({
-      '0.72': android72,
-      '0.73': android73,
-      '0.74': android74,
-      '0.77': android77,
-    });
+    logger.warn(DEPRECATION_MESSAGE);
 
-    return pluginAndroid(build, options);
+    return android(build, options);
   },
 });

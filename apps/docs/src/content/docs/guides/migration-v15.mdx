@@ -1,0 +1,75 @@
+---
+title: Migration to v15
+---
+
+Flagship Code v15 sets the minimum supported React Native version to `0.82`, the first release on the New Architecture only. Support for React Native `0.72` through `0.81` has been removed.
+
+Apps that cannot move to React Native `0.82` yet should stay on Flagship Code v14.
+
+## Before you upgrade
+
+Upgrade your app to React Native `0.82` or newer while still on Flagship Code v14. v14 includes profiles and templates for `0.82` through `0.84`, so you can do the React Native upgrade and the Flagship Code upgrade as two separate steps:
+
+1. On v14, run `flagship-code align-deps --profile 0.82 --fix`, then fix and verify your app on React Native `0.82`.
+2. Upgrade the Flagship Code packages to v15.
+
+Use the [React Native Upgrade Helper](https://react-native-community.github.io/upgrade-helper/) for changes in app code that native templates don't cover.
+
+## What changed
+
+### Removed React Native versions
+
+The native templates, supporting files, and dependency profiles for React Native `0.72` through `0.81` have been removed. `prebuild` fails with an unsupported version error when the project's `react-native` version is below `0.82`.
+
+### `align-deps` profiles
+
+`--profile` now accepts `0.82`, `0.83` and `0.84`. Passing an older profile is rejected.
+
+```sh
+yarn flagship-code align-deps --profile 0.82
+```
+
+The `0.82` profile now defines every dependency itself instead of inheriting from older profiles. Its contents are otherwise unchanged, including:
+
+- `metro-react-native-babel-preset` and `@types/react-native` remain banned.
+- `@brandingbrand/fsapp` and its companion packages keep their existing ranges.
+- `react-native-navigation` moves from `^8.4.0` to the first release that supports each React Native version: `^8.6.3` for `0.82`, `^8.7.0` for `0.83` and `^8.7.6` for `0.84`.
+
+### `code-jest-config`
+
+When neither a test file's `reactNativeVersion` option nor `FLAGSHIP_CODE_TEST_RN_VERSION` is set, the template version for tests now defaults to `0.82` (it was `0.72`). Suites that depended on the old default, such as Java `MainApplication` or Objective-C `AppDelegate.mm`, need to target the Kotlin and Swift files instead.
+
+### `code-plugin-native-navigation` is deprecated
+
+`@brandingbrand/code-plugin-native-navigation` has a new major version:
+
+- It requires `react-native-navigation` `8.6.3` or newer.
+- It generates `MainApplication.kt` in the form `react-native-navigation` expects on React Native 0.82 and newer: `NavigationApplication` backed by a `NavigationReactNativeHost`, with `reactHost` derived from it.
+
+It now logs a deprecation warning during `prebuild` and will be removed in v16. Migrate to [`@brandingbrand/code-plugin-react-navigation`](/packages/plugin-react-navigation).
+
+### `code-plugin-react-navigation`
+
+The `react-native` peer dependency is now `>=0.82.0`.
+
+## Integration
+
+Below is an illustrative example of the `package.json` changes.
+
+```json title="package.json" del={6} ins={7} del={10-11} ins={12-13}
+{
+  "name": "my-awesome-app",
+  "version": "1.0.0",
+  "author": "Your Name <email@example.com>",
+  "dependencies": {
+    "react-native": "^0.75.0",
+    "react-native": "^0.82.0"
+  },
+  "devDependencies": {
+    "@brandingbrand/code-cli": "^14.0.0",
+    "@brandingbrand/code-cli-kit": "^14.0.0",
+    "@brandingbrand/code-cli": "^15.0.0",
+    "@brandingbrand/code-cli-kit": "^15.0.0"
+  }
+}
+```
