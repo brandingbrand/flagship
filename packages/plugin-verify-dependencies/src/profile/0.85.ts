@@ -43,6 +43,16 @@ export default {
     devOnly: true,
   },
   /**
+   * React Native Jest preset (split out of react-native in 0.85)
+   * @property {string} version - The semantic version requirement
+   * @property {boolean} devOnly - Indicates this is a development-only dependency
+   * @see {@link https://github.com/facebook/react-native/tree/main/packages/jest-preset}
+   */
+  '@react-native/jest-preset': {
+    version: '^0.85.0',
+    devOnly: true,
+  },
+  /**
    * React Native ESLint configuration
    * @property {string} version - The semantic version requirement
    * @property {string[]} capabilities - Required ESLint dependencies
