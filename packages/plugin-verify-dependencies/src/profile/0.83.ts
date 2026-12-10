@@ -88,4 +88,12 @@ export default {
     version: '^19.2.0',
     devOnly: true,
   },
+  /**
+   * React Native Navigation package configuration
+   * @property {string} version - 8.7.0 is the first release supporting React Native 0.83
+   * @see {@link https://github.com/wix/react-native-navigation/pull/8191}
+   */
+  'react-native-navigation': {
+    version: '^8.7.0',
+  },
 } satisfies DependencyProfile;

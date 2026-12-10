@@ -41,6 +41,7 @@ export default defineConfig({
             { label: "Env Configuration", link: "/guides/env/" },
             { label: "Plugins", link: "/guides/plugins/" },
             { label: "Migration", link: "/guides/migration/" },
+            { label: "Migration to v15", link: "/guides/migration-v15/" },
           ],
         },
         {

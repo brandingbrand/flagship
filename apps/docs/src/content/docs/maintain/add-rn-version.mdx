@@ -37,7 +37,7 @@ To add support for a new React Native version, run the `add-rn-version` script f
 - Update the `code-plugin-verify-dependencies` package with a new dependency profile for the new React Native version. This file will require manual updates, which are outlined in the next step.
 - Update `code-cli` and `code-cli-kit` to recognize the new React Native version.
 
-Run the full command below. Be sure to replace `<rn-version>` with the desired version. For purposes of demonstration, we will use React Native `0.81` throughout this guide.
+Run the full command below. Be sure to replace `<rn-version>` with the desired version. For purposes of demonstration, we will use React Native `0.85` throughout this guide.
 
 ```bash
   yarn add-rn-version <rn-version>
@@ -52,13 +52,13 @@ Within `./packages/plugin-verify-dependencies/src/profile`, a new profile has be
 
 Example:
 
-```ts title="0.81.ts"
+```ts title="0.85.ts"
 import type {DependencyProfile} from '../types';
 
-import {default as profile080} from './0.80';
+import {default as profile084} from './0.84';
 
 export default {
-  ...profile080,
+  ...profile084,
   // Override dependencies as needed for the new React Native version here.
 } satisfies DependencyProfile;
 ```
@@ -69,7 +69,7 @@ When adding or updating dependencies in the new profile, follow the guidelines b
 
 - ["React Native version aligned core packages"](#react-native-version-aligned-core-packages)
     - **All** packages in this list should be updated to align with the new React Native version.
-    - The version properties for these packages **should** use a caret (`^`) range specifier, and **should not** have a minimum patch version. (e.g., `^0.81.0`, **NOT** `0.81.5`).
+    - The version properties for these packages **should** use a caret (`^`) range specifier, and **should not** have a minimum patch version. (e.g., `^0.85.0`, **NOT** `0.85.5`).
 - ["React Native version dependent core packages"](#react-native-version-dependent-core-packages)
     - Use the [React Native Upgrade Helper] to identify any version changes for these packages.
     - The `@react-native-community/cli*` packages **must** be updated to correspond to the new React Native version. The CLI is tightly coupled to the React Native version in which it supports. These packages should use a caret (`^`) range specifier, and not require a specific minor or patch version. (e.g., `^20.0.0`, **NOT** `20.0.2`).
@@ -215,12 +215,11 @@ You will find this property's build config definitions within:
 ./packages/code-cli-kit/src/schemas/build-config.ts
 ```
 
-The transforms which apply the option have multiple implementations, depending on the active React Native version. for example:
+The transforms which apply the option live in the base (oldest supported) transform set; newer React Native versions override them as needed. For example:
     - Android:
-        - `./packages/plugin-transform-template/src/transforms/0.72/android/gradle-properties.ts`
-        - `./packages/plugin-transform-template/src/transforms/0.77/android/gradle-properties.ts`
+        - `./packages/plugin-transform-template/src/transforms/0.82/android/gradle-properties.ts`
     - iOS:
-        - `./packages/plugin-transform-template/src/transforms/0.77/ios/podfile.ts`
+        - `./packages/plugin-transform-template/src/transforms/0.82/ios/podfile.ts`
 
 
 ### Code Transforms
@@ -237,7 +236,7 @@ are usually a sign that the underlying native code has changed, and an existing 
 
 - If the root cause is code from within a plugin **other than `code-plugin-transform-template`**, the plugin likely need to define differing behavior based on react-native version, and be updated to handle the new native code. An example of this in practice may be found in the `code-plugin-native-navigation` package.
 - If the root cause is from within `code-plugin-transform-template`, review the existing transforms for the closest previous React Native version in `./packages/plugin-transform-template/src/transforms/<version>`. One or more of these transforms likely require updates.
-    - Create a new directory for the new React Native version in `./packages/plugin-transform-template/src/transforms/`. It should be named after the new React Native version (e.g., `0.81`).
+    - Create a new directory for the new React Native version in `./packages/plugin-transform-template/src/transforms/`. It should be named after the new React Native version (e.g., `0.85`).
     - Use previous transform sets as a reference to structure your new transform set.
     - Since most of the time your goal will be to overwrite existing transforms for compatibility, maintaining the same object property keys as the first version which introduced the transform is required.
     - Modify any transforms as necessary to support the new React Native version.
@@ -249,9 +248,9 @@ The `supporting-files` directory within `./packages/templates` contains addition
 
 Each sub-directory within `supporting-files` is named after a specific React Native version. During code generation, The contents of the closest matching version will be applied on top of the base template files.
 :::tip[Example]
-A project using React Native `0.74.x` through `0.76.x` will apply files from the `0.74` directory.
+A project using React Native `0.82.x` through `0.84.x` will apply files from the `0.82` directory.
 
-A project using React Native `0.77.x` or `0.78.x` will apply files from the `0.77` directory.
+A project using React Native `0.85.x` will apply files from the `0.85` directory, once one exists.
 :::
 
 :::caution
@@ -267,7 +266,7 @@ Not all updates will be clear upfront. Some updates may only become apparent whe
 If any updates are required, **do not** modify the current latest version directory. Instead, create a new directory for the new React Native version.
 
 1. Copy the latest version directory within `supporting-files` to a new directory, and name it after the new React Native version.
-    - For example, if `0.77` is the highest version in `supporting-files` and you are adding support for `0.81`, copy `./packages/templates/supporting-files/0.77` to `./packages/templates/supporting-files/0.81`.
+    - For example, if `0.82` is the highest version in `supporting-files` and you are adding support for `0.85`, copy `./packages/templates/supporting-files/0.82` to `./packages/templates/supporting-files/0.85`.
 2. Modify the contents of the new directory as necessary to support the new React Native version. Make sure to retain all unmodified files. Removal of any files, unless explicitly no longer required, is likely to lead to build failures in generated projects.
 
 

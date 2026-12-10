@@ -50,7 +50,7 @@ Your package.json should now be updated, `@brandingbrand/code-cli` should be lis
   "author": "Your Name <email@example.com>",
   "dependencies": {
     "react": "~18.2.0",
-    "react-native": "^0.73.0"
+    "react-native": "^0.82.0"
   },
   "devDependencies": {
     "@brandingbrand/code-cli": "^13.0.0"
@@ -220,7 +220,7 @@ The designated name for the generated plugin serves as both the directory name w
 
 ### align-deps
 
-The `align-deps` command is essential for ensuring that all required dependencies and their dependent packages are correctly aligned to the specified versions. This command uses profiles that correspond to specific React Native versions. For instance, there could be profiles for versions `0.72` and `0.73`, each dictating the appropriate versions for required dependencies, their dependents, as well as optional dependencies and their dependents.
+The `align-deps` command is essential for ensuring that all required dependencies and their dependent packages are correctly aligned to the specified versions. This command uses profiles that correspond to specific React Native versions. For instance, there are profiles for versions `0.82` and `0.83`, each dictating the appropriate versions for required dependencies, their dependents, as well as optional dependencies and their dependents.
 
 Here is an example on how to execute the command:
 
@@ -228,28 +228,28 @@ Here is an example on how to execute the command:
 <TabItem label="yarn">
 
 ```sh
-yarn flagship-code align-deps --profile 0.72
+yarn flagship-code align-deps --profile 0.82
 ```
 
 </TabItem>
 <TabItem label="npm">
 
 ```sh
-npx flagship-code align-deps --profile 0.72
+npx flagship-code align-deps --profile 0.82
 ```
 
 </TabItem>
 <TabItem label="pnpm">
 
 ```sh
-pnpx flagship-code align-deps --profile 0.72
+pnpx flagship-code align-deps --profile 0.82
 ```
 
 </TabItem>
 <TabItem label="bun">
 
 ```sh
-bunx flagship-code align-deps --profile 0.72
+bunx flagship-code align-deps --profile 0.82
 ```
 
 </TabItem>
@@ -259,14 +259,17 @@ You can pass the following options to the `prebuild` command.
 
 #### `profile`
 
-**type:** `0.72` | `0.73`
+**type:** `0.82` | `0.83` | `0.84`
 
 _required_
 
 The `--profile` argument specifies the React Native version profile that the align-deps command should use to align dependencies. Currently, the available options are:
 
-    - 0.72: Aligns dependencies according to the specifications for React Native version 0.72.
-    - 0.73: Aligns dependencies according to the specifications for React Native version 0.73.
+    - 0.82: Aligns dependencies according to the specifications for React Native version 0.82.
+    - 0.83: Aligns dependencies according to the specifications for React Native version 0.83.
+    - 0.84: Aligns dependencies according to the specifications for React Native version 0.84.
+
+React Native versions below 0.82 are not supported as of Flagship Code v15; see the [v15 migration guide](/guides/migration-v15).
 
 This argument is required to ensure that the correct versions of dependencies, their dependents, and optional packages are set based on the selected React Native profile. Choose the profile that matches the React Native version your project is using.
 

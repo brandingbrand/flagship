@@ -50,7 +50,7 @@ export default class CustomEnvironment extends TestEnvironment {
     // An explicit per-file `reactNativeVersion` option always wins.
     const {
       fixtures,
-      reactNativeVersion = process.env.FLAGSHIP_CODE_TEST_RN_VERSION ?? '0.72',
+      reactNativeVersion = process.env.FLAGSHIP_CODE_TEST_RN_VERSION ?? '0.82',
     } = this.options;
 
     // Override the getReactNativeVersion logic to early exit with provided version

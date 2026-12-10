@@ -10,20 +10,7 @@ import {
 } from './rn-release-watch.mjs';
 
 test('computeHighestAdopted picks the highest adopted template', () => {
-  const dirs = [
-    '0.72',
-    '0.73',
-    '0.74',
-    '0.75',
-    '0.76',
-    '0.77',
-    '0.78',
-    '0.79',
-    '0.80',
-    '0.81',
-    '0.82',
-    '0.83',
-  ];
+  const dirs = ['0.83', '0.82'];
   assert.deepEqual(computeHighestAdopted(dirs), {
     major: 0,
     minor: 83,
@@ -32,11 +19,11 @@ test('computeHighestAdopted picks the highest adopted template', () => {
 });
 
 test('computeHighestAdopted ignores non-version entries in the template dir', () => {
-  const dirs = ['0.72', '0.73', 'README.md', '.DS_Store'];
+  const dirs = ['0.82', '0.83', 'README.md', '.DS_Store'];
   assert.deepEqual(computeHighestAdopted(dirs), {
     major: 0,
-    minor: 73,
-    label: '0.73',
+    minor: 83,
+    label: '0.83',
   });
 });
 

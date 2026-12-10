@@ -81,7 +81,7 @@ Never adopt more than one version in a PR, never stack one adoption on another's
    FLAGSHIP_CODE_TEST_RN_VERSION=0.XX yarn test --force
    ```
 
-   Plain `yarn test` runs the plugin suites against the default 0.72 template; the environment variable points them at the version you are adding. Two things let that command pass without testing your version, so a green run here is not the proof:
+   Plain `yarn test` runs the plugin suites against the default 0.82 template; the environment variable points them at the version you are adding. Two things let that command pass without testing your version, so a green run here is not the proof:
 
    - If `packages/templates/react-native/0.XX/` does not exist, the test environment resolves down to the nearest lower minor and passes against that one instead. Nothing reports the substitution.
    - `test` is a cached task and the variable is not part of its cache key, so a run following a plain `yarn test` can replay the earlier result. `--force` is what prevents that.
