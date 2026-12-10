@@ -95,6 +95,23 @@ const PodfileSchema = t.partial({
    * Optional array of pods
    */
   pods: t.array(t.string),
+
+  /**
+   * Raise pod targets (including resource bundles) to React Native's minimum
+   * iOS version in `post_install`. On by default with `ios.xcode27`; set
+   * `false` to opt out.
+   *
+   * Supported in React Native 0.82 and higher.
+   */
+  podsDeploymentTarget: t.boolean,
+
+  /**
+   * Build the `fmt` pod as C++17 to avoid consteval errors with fmt 11.0.2.
+   * On by default with `ios.xcode27`; set `false` to opt out.
+   *
+   * Applies to React Native 0.82–0.84; no-op on 0.85+ (ships fmt 12.1.0).
+   */
+  podsCxxLanguageStandard: t.boolean,
 });
 
 /**
@@ -428,6 +445,20 @@ const IOSSchema = t.exact(
        * Optional array of gems to add to to Gemfile.
        */
       gemfile: t.array(t.string),
+
+      /**
+       * Optional Xcode 27 (iOS 27 SDK) support.
+       *
+       * - Adds a SceneDelegate (UIScene lifecycle) to AppDelegate.swift with
+       *   warm and cold launch deep link handling
+       * - Adds `UIApplicationSceneManifest` to Info.plist
+       * - Adds Podfile `post_install` fixes, see `podfile.podsDeploymentTarget`
+       *   and `podfile.podsCxxLanguageStandard`
+       *
+       * Supported in React Native 0.82 and higher. React Native 0.88+ supports
+       * UIScene natively and does not need this.
+       */
+      xcode27: t.boolean,
     }),
   ]),
 );

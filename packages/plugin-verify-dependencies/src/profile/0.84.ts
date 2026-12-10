@@ -95,7 +95,7 @@ export default {
    * @see {@link https://github.com/react-native-community/cli#compatibility}
    */
   '@react-native-community/cli': {
-    version: '20.1.0',
+    version: '20.2.0',
     devOnly: true,
   },
   /**
@@ -105,7 +105,7 @@ export default {
    * @see {@link https://github.com/react-native-community/cli#compatibility}
    */
   '@react-native-community/cli-platform-android': {
-    version: '20.1.0',
+    version: '20.2.0',
     devOnly: true,
   },
   /**
@@ -115,7 +115,7 @@ export default {
    * @see {@link https://github.com/react-native-community/cli#compatibility}
    */
   '@react-native-community/cli-platform-ios': {
-    version: '20.1.0',
+    version: '20.2.0',
     devOnly: true,
   },
   /**

@@ -88,4 +88,34 @@ export default {
     version: '^19.1.1',
     devOnly: true,
   },
+  /**
+   * React Native CLI Core package configuration (20.2.0+ required for Xcode 27 Device Hub)
+   * @property {string} version - The semantic version requirement
+   * @property {boolean} devOnly - Indicates this is a development-only dependency
+   * @see {@link https://github.com/react-native-community/cli/releases/tag/v20.2.0}
+   */
+  '@react-native-community/cli': {
+    version: '^20.2.0',
+    devOnly: true,
+  },
+  /**
+   * React Native CLI Android Platform package configuration
+   * @property {string} version - The semantic version requirement
+   * @property {boolean} devOnly - Indicates this is a development-only dependency
+   * @see {@link https://github.com/react-native-community/cli/releases/tag/v20.2.0}
+   */
+  '@react-native-community/cli-platform-android': {
+    version: '^20.2.0',
+    devOnly: true,
+  },
+  /**
+   * React Native CLI iOS Platform package configuration (20.2.0+ required for Xcode 27 Device Hub)
+   * @property {string} version - The semantic version requirement
+   * @property {boolean} devOnly - Indicates this is a development-only dependency
+   * @see {@link https://github.com/react-native-community/cli/releases/tag/v20.2.0}
+   */
+  '@react-native-community/cli-platform-ios': {
+    version: '^20.2.0',
+    devOnly: true,
+  },
 } satisfies DependencyProfile;

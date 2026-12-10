@@ -15,6 +15,7 @@ export default defineBuild<
   ios: {
     bundleId: 'com.brandingbrand',
     displayName: 'Branding Brand',
+    xcode27: true,
     plist: {
       urlScheme: {
         scheme: 'app',

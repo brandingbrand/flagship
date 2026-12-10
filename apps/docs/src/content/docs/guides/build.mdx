@@ -157,6 +157,19 @@ type IOSConfig = {
          * Optional array of pods
          */
         pods?: string[] | undefined;
+
+        /**
+         * Raise pod targets (including resource bundles) to React Native's
+         * minimum iOS version in `post_install`. On by default with
+         * `ios.xcode27`; set `false` to opt out.
+         */
+        podsDeploymentTarget?: boolean | undefined;
+
+        /**
+         * Build the `fmt` pod as C++17 (React Native 0.82–0.84). On by
+         * default with `ios.xcode27`; set `false` to opt out.
+         */
+        podsCxxLanguageStandard?: boolean | undefined;
       }
     | undefined;
 
@@ -300,8 +313,43 @@ type IOSConfig = {
    * Optional array of gems to add to to Gemfile.
    */
   gemfile?: string[] | undefined;
+
+  /**
+   * Optional Xcode 27 (iOS 27 SDK) support. React Native 0.82 and higher.
+   */
+  xcode27?: boolean | undefined;
 };
 ````
+
+#### Xcode 27
+
+Building with Xcode 27 (iOS 27 SDK) requires the UIScene lifecycle. Apps without it fail to launch. React Native 0.88+ supports UIScene natively. For React Native 0.82–0.86, set `ios.xcode27: true`. This adds:
+
+- A `SceneDelegate` class in `AppDelegate.swift`, which creates the window and starts React Native.
+- Deep link handling for warm launch (`scene(_:openURLContexts:)`, `scene(_:continue:)`) and cold launch (`Linking.getInitialURL()`). This is added whether or not `plist.urlScheme` is set, so universal links work too.
+- `UIApplicationSceneManifest` in `Info.plist`, pointing at `$(PRODUCT_MODULE_NAME).SceneDelegate`.
+- Podfile `post_install` fixes:
+  - `podfile.podsDeploymentTarget`: raises pod deployment targets, including resource bundle targets. Xcode 27 errors on any target below iOS 15.0.
+  - `podfile.podsCxxLanguageStandard`: builds `fmt` as C++17, to avoid consteval errors on React Native 0.82–0.84.
+
+  Set either one to `false` to opt out.
+
+`run-ios` on Xcode 27 also needs `@react-native-community/cli` 20.2.0+. The 0.82+ dependency profiles require it.
+
+```ts
+ios: {
+  bundleId: "com.app",
+  displayName: "App",
+  xcode27: true,
+  podfile: {
+    podsCxxLanguageStandard: false, // opt out
+  },
+},
+```
+
+:::caution
+Native code that relies on `UIApplicationDelegate` window or URL callbacks must be scene-aware. With a scene manifest, UIKit no longer calls `application(_:open:options:)` or `application(_:continue:restorationHandler:)`. `react-native-navigation` replaces `AppDelegate.swift` and has no UIScene support, so prebuild fails when it is installed with `xcode27`.
+:::
 
 ### `android`
 
