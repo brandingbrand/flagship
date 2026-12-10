@@ -6,6 +6,7 @@ import profile082 from './0.82';
 import profile083 from './0.83';
 import profile084 from './0.84';
 import profile085 from './0.85';
+import profile086 from './0.86';
 
 /**
  * A version-aware profile module that provides dependency configurations specific to React Native versions.
@@ -31,6 +32,7 @@ export const profiles = {
   '0.83': profile083,
   '0.84': profile084,
   '0.85': profile085,
+  '0.86': profile086,
 } as const satisfies Record<string, DependencyProfile>;
 
 export function getProfile(rnVersion: string): DependencyProfile | undefined {
