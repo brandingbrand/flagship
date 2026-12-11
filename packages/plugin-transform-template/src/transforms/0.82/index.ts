@@ -7,6 +7,7 @@ import {default as androidFSAppMainApplicationTransform} from './android/fsapp-m
 import {default as androidFSAppNativeConstantsTransform} from './android/fsapp-native-constants-java';
 import {default as androidGemfileTransform} from './android/gemfile';
 import {default as androidGradlePropertiesTransform} from './android/gradle-properties';
+import {default as androidProguardRulesTransform} from './android/proguard-rules-pro';
 import {default as androidStringsTransform} from './android/strings-xml';
 import {default as androidStylesTransform} from './android/styles-xml';
 import {default as iosAppDelegateTransform} from './ios/app-delegate-swift';
@@ -30,6 +31,7 @@ export const transforms082 = {
   androidBuildGradleTransform,
   androidAppBuildGradleTransform,
   androidGradlePropertiesTransform,
+  androidProguardRulesTransform,
   iosAppDelegateTransform,
   iosAppEntitlementsTransform,
   iosGemfileTransform,

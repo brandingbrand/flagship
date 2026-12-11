@@ -343,6 +343,11 @@ type AndroidConfig = {
    * gradle: {
    *   appGradle: {
    *     dependencies: ["com.example.android:app-magic:12.3"],
+   *     release: {
+   *       minifyEnabled: true,
+   *       shrinkResources: true,
+   *       proguardRules: ["-keep class com.example.** { *; }"],
+   *     },
    *   },
    *   projectGradle: {
    *     buildToolsVersion: "33.0.0",
@@ -377,6 +382,43 @@ type AndroidConfig = {
                * build as dependencies.
                */
               dependencies?: string[] | undefined;
+
+              /**
+               * Optional release build type configuration for R8/ProGuard minification.
+               */
+              release?:
+                | {
+                    /**
+                     * Enables R8 code minification for release builds (sets `enableProguardInReleaseBuilds`).
+                     */
+                    minifyEnabled?: boolean | undefined;
+
+                    /**
+                     * Removes unused resources from release builds. Requires `minifyEnabled: true`.
+                     */
+                    shrinkResources?: boolean | undefined;
+
+                    /**
+                     * Default Android ProGuard file passed to `getDefaultProguardFile`.
+                     *
+                     * @default 'proguard-android.txt' (template value, left unchanged when unset)
+                     */
+                    defaultProguardFile?:
+                      | 'proguard-android.txt'
+                      | 'proguard-android-optimize.txt'
+                      | undefined;
+
+                    /**
+                     * Additional ProGuard rule files, relative to the project root.
+                     */
+                    proguardFiles?: string[] | undefined;
+
+                    /**
+                     * Lines appended to `android/app/proguard-rules.pro`.
+                     */
+                    proguardRules?: string[] | undefined;
+                  }
+                | undefined;
             }
           | undefined;
 

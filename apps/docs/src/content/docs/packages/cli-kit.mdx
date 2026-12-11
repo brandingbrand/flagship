@@ -1136,9 +1136,74 @@ Below is an illustrative example demonstrating the utilization of the `replace` 
 import { string } from "@brandingbrand/code-cli-kit";
 
 const originalContent = 'Hello, world!';
-const newText = replace(originalContent, /world/i, 'there');
+const newText = string.replace(originalContent, /world/i, 'there');
 
 console.log(newText);
 
 // Output: "Hello, there!"
+```
+
+##### Function
+
+###### `replaceOrThrow`
+
+Like `replace` but throws on miss instead of warning. Use when a silent miss would ship broken output.
+
+**type:** `function (content: string, oldText: RegExp | string, newText: string | ((substring: string, ...args: any[]) => string), message?: string): string`
+
+##### Options
+
+###### `content`
+
+**type:** `string`
+
+_required_
+
+A string that contains text to be replaced.
+
+###### `oldText`
+
+**type:** `string | RegExp`
+
+_required_
+
+A string or regular expression statement to represent text that needs to be replaced. A string is matched literally.
+
+###### `newText`
+
+**type:** `string | ((substring: string, ...args: any[]) => string)`
+
+_required_
+
+Replacement text. Pass a function to insert values verbatim, without `$` pattern expansion.
+
+###### `message`
+
+**type:** `string`
+
+_optional_
+
+Error message thrown on miss. Defaults to `string does not contain value: <oldText>`.
+
+##### Usage
+
+Below is an illustrative example demonstrating the utilization of the `replaceOrThrow` to update a string.
+
+```ts
+import { string } from "@brandingbrand/code-cli-kit";
+
+const content = 'def enableProguardInReleaseBuilds = false';
+
+const updated = string.replaceOrThrow(
+  content,
+  /(enableProguardInReleaseBuilds = )false/,
+  '$1true',
+  'enableProguardInReleaseBuilds anchor not found',
+);
+
+// Output: "def enableProguardInReleaseBuilds = true"
+
+string.replaceOrThrow(content, 'missing', 'x');
+
+// Throws: "string does not contain value: missing"
 ```
