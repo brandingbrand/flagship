@@ -44,6 +44,13 @@ export default definePlugin({
         '$1codegenDir = file("../../../../node_modules/@react-native/codegen")\n$2',
       );
 
+      // hermes-compiler hoisted to monorepo root; plugin default resolves from apps/example
+      content = string.replace(
+        content,
+        /(react\s+{\n(\s+))/gm,
+        '$1hermesCommand = "$rootDir/../../../node_modules/hermes-compiler/hermesc/%OS-BIN%/hermesc"\n$2',
+      );
+
       return content;
     });
   },
