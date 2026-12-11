@@ -1,6 +1,12 @@
 import {BuildConfig, fs, path, string} from '@brandingbrand/code-cli-kit';
 
 /**
+ * Error message for an anchor miss; a silent miss would ship a release without the configured R8 settings.
+ */
+const anchorMiss = (label: string): string =>
+  `[AppBuildGradleTransformerError]: Unable to apply "${label}", app/build.gradle anchor not found`;
+
+/**
  * Configuration object for Android build.gradle file modifications
  */
 export default {
@@ -92,7 +98,9 @@ export default {
       );
     }
 
-    const storeFilePath = path.project.resolve(config.android.signing.storeFile);
+    const storeFilePath = path.project.resolve(
+      config.android.signing.storeFile,
+    );
     if (!fs.existsSync(storeFilePath)) {
       throw new Error(
         `[AppBuildGradleTransformerError]: Specified android keystore file "${storeFilePath}" does not exist.`,
@@ -147,6 +155,87 @@ export default {
       content,
       /(dependencies\s*{\s*?\n(\s+))/m,
       `$1${config.android.gradle.appGradle.dependencies.map(it => it).join('\n$2')}\n$2`,
+    );
+  },
+
+  /**
+   * Sets enableProguardInReleaseBuilds from the configured release minifyEnabled
+   * @param content - The original build.gradle content
+   * @param config - The build configuration object
+   * @returns The modified build.gradle content
+   */
+  minifyEnabled: (content: string, config: BuildConfig): string => {
+    const minifyEnabled =
+      config.android.gradle?.appGradle?.release?.minifyEnabled;
+    if (minifyEnabled === undefined) return content;
+
+    return string.replaceOrThrow(
+      content,
+      /(def\s+enableProguardInReleaseBuilds\s*=\s*)(true|false)/m,
+      `$1${minifyEnabled}`,
+      anchorMiss('release.minifyEnabled'),
+    );
+  },
+
+  /**
+   * Adds shrinkResources to the release build type
+   * @param content - The original build.gradle content
+   * @param config - The build configuration object
+   * @returns The modified build.gradle content
+   */
+  shrinkResources: (content: string, config: BuildConfig): string => {
+    const release = config.android.gradle?.appGradle?.release;
+    if (!release?.shrinkResources) return content;
+
+    // AGP rejects shrinkResources without minify (template default off); fail here, not at gradle build.
+    if (!release.minifyEnabled) {
+      throw new Error(
+        '[AppBuildGradleTransformerError]: "android.gradle.appGradle.release.shrinkResources" requires "minifyEnabled: true"',
+      );
+    }
+
+    return string.replaceOrThrow(
+      content,
+      /^(\s*)(minifyEnabled\s+enableProguardInReleaseBuilds)$/m,
+      '$1$2\n$1shrinkResources true',
+      anchorMiss('release.shrinkResources'),
+    );
+  },
+
+  /**
+   * Updates the release proguardFiles with the configured default file and extra files
+   * @param content - The original build.gradle content
+   * @param config - The build configuration object
+   * @returns The modified build.gradle content
+   */
+  proguardFiles: (content: string, config: BuildConfig): string => {
+    const release = config.android.gradle?.appGradle?.release;
+    if (!release?.defaultProguardFile && !release?.proguardFiles)
+      return content;
+
+    const appDir = path.project.resolve('android', 'app');
+    const extraProguardFileArgs = (release.proguardFiles ?? [])
+      .map(file => {
+        const filePath = path.project.resolve(file);
+        if (!fs.existsSync(filePath)) {
+          throw new Error(
+            `[AppBuildGradleTransformerError]: Specified proguard file "${filePath}" does not exist.`,
+          );
+        }
+
+        // Posix separators: Groovy reads `\` in strings as escapes.
+        const relative = path.relative(appDir, filePath).split(path.sep);
+        return `, "${relative.join('/')}"`;
+      })
+      .join('');
+
+    return string.replaceOrThrow(
+      content,
+      /(proguardFiles\s+getDefaultProguardFile\(")([^"]+)("\),\s*"proguard-rules\.pro")/m,
+      // Replacer fn: config values must not expand `$` patterns.
+      (_, head: string, file: string, tail: string) =>
+        `${head}${release.defaultProguardFile ?? file}${tail}${extraProguardFileArgs}`,
+      anchorMiss('release.proguardFiles'),
     );
   },
 };
