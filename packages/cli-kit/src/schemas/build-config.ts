@@ -439,6 +439,11 @@ const IOSSchema = t.exact(
  * ```
  * appGradle: {
  *   dependencies: ["com.example.android:app-magic:12.3"],
+ *   release: {
+ *     minifyEnabled: true,
+ *     shrinkResources: true,
+ *     proguardRules: ["-keep class com.example.** { *; }"],
+ *   },
  * }
  * ```
  */
@@ -448,6 +453,41 @@ const AppGradleSchema = t.partial({
    * build as dependencies.
    */
   dependencies: t.array(t.string),
+
+  /**
+   * Optional release build type configuration for R8/ProGuard minification.
+   */
+  release: t.partial({
+    /**
+     * Enables R8 code minification for release builds (sets `enableProguardInReleaseBuilds`).
+     */
+    minifyEnabled: t.boolean,
+
+    /**
+     * Removes unused resources from release builds. Requires `minifyEnabled: true`.
+     */
+    shrinkResources: t.boolean,
+
+    /**
+     * Default Android ProGuard file passed to `getDefaultProguardFile`.
+     *
+     * @default 'proguard-android.txt' (template value, left unchanged when unset)
+     */
+    defaultProguardFile: t.union([
+      t.literal('proguard-android.txt'),
+      t.literal('proguard-android-optimize.txt'),
+    ]),
+
+    /**
+     * Additional ProGuard rule files, relative to the project root.
+     */
+    proguardFiles: t.array(t.string),
+
+    /**
+     * Lines appended to `android/app/proguard-rules.pro`.
+     */
+    proguardRules: t.array(t.string),
+  }),
 });
 
 /**
@@ -605,6 +645,7 @@ const PropertiesSchema = t.partial({
  * gradle: {
  *   appGradle: {
  *     dependencies: ["com.example.android:app-magic:12.3"],
+ *     release: {minifyEnabled: true, shrinkResources: true},
  *   },
  *   projectGradle: {
  *     buildToolsVersion: "33.0.0",
