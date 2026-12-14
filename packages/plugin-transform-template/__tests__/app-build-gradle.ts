@@ -89,11 +89,11 @@ describe('app-build-gradle release minification', () => {
         withRelease({proguardFiles: ['proguard/extra.pro']}),
       ),
     ).toMatch(
-      /proguardFiles getDefaultProguardFile\("[^"]+"\), "proguard-rules\.pro", "\.\.\/\.\.\/proguard\/extra\.pro"\n/,
+      /proguardFiles getDefaultProguardFile\("[^"]+"\), "proguard-rules\.pro", '\.\.\/\.\.\/proguard\/extra\.pro'\n/,
     );
   });
 
-  it('inserts proguard values without expanding $ patterns', async () => {
+  it('inserts proguard paths with $ as non-interpolated groovy strings', async () => {
     await fs.mkdir(path.project.resolve('proguard'), {recursive: true});
     await fs.writeFile(path.project.resolve('proguard', '$&.pro'), '');
 
@@ -102,7 +102,19 @@ describe('app-build-gradle release minification', () => {
         content,
         withRelease({proguardFiles: ['proguard/$&.pro']}),
       ),
-    ).toContain('"proguard-rules.pro", "../../proguard/$&.pro"\n');
+    ).toContain(`"proguard-rules.pro", '../../proguard/$&.pro'\n`);
+  });
+
+  it('escapes single quotes in proguard paths', async () => {
+    await fs.mkdir(path.project.resolve('proguard'), {recursive: true});
+    await fs.writeFile(path.project.resolve('proguard', "it's.pro"), '');
+
+    expect(
+      transform.proguardFiles(
+        content,
+        withRelease({proguardFiles: ["proguard/it's.pro"]}),
+      ),
+    ).toContain(`"proguard-rules.pro", '../../proguard/it\\'s.pro'\n`);
   });
 
   it('throws when extra proguard file missing', () => {

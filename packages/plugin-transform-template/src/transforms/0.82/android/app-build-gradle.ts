@@ -7,6 +7,12 @@ const anchorMiss = (label: string): string =>
   `[AppBuildGradleTransformerError]: Unable to apply "${label}", app/build.gradle anchor not found`;
 
 /**
+ * Groovy single-quoted literal: no `$` interpolation (double quotes are GStrings).
+ */
+const groovyString = (value: string): string =>
+  `'${value.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+
+/**
  * Configuration object for Android build.gradle file modifications
  */
 export default {
@@ -225,7 +231,7 @@ export default {
 
         // Posix separators: Groovy reads `\` in strings as escapes.
         const relative = path.relative(appDir, filePath).split(path.sep);
-        return `, "${relative.join('/')}"`;
+        return `, ${groovyString(relative.join('/'))}`;
       })
       .join('');
 
