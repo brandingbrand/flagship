@@ -1,5 +1,5 @@
 import React, {type ReactNode} from 'react';
-import {ImageBackground, StyleProp, ViewStyle} from 'react-native';
+import {Image, StyleProp, StyleSheet, View, ViewStyle} from 'react-native';
 import assets from '../assets';
 import {createStyleSheet} from '../lib/theme';
 import {Text} from './Text';
@@ -11,16 +11,18 @@ export interface HeaderProps {
 const Header = (props: HeaderProps): ReactNode => {
   const styles = useStyles();
   return (
-    <ImageBackground
-      source={assets.logo}
-      style={[styles.background, props.style]}
-      imageStyle={styles.logo}>
+    <View style={[styles.background, props.style]}>
+      <Image
+        source={assets.logo}
+        resizeMode="cover"
+        style={[StyleSheet.absoluteFill, styles.logo]}
+      />
       <Text type="primary" style={styles.title}>
         Welcome to
         {'\n'}
         Flagship Code™
       </Text>
-    </ImageBackground>
+    </View>
   );
 };
 
@@ -33,8 +35,9 @@ const useStyles = createStyleSheet(palette => ({
     overflow: 'hidden',
   },
   logo: {
+    width: undefined,
+    height: undefined,
     opacity: 0.25,
-    resizeMode: 'cover',
     marginBottom: -256,
   },
   title: {
