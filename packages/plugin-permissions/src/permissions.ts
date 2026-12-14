@@ -1,160 +1,149 @@
 /**
- * Represents a set of iOS permissions.
+ * iOS permissions, keyed by react-native-permissions `ios/` handler name
+ * (the names `setup_permissions` accepts).
  */
 export const ios = {
   /**
-   * Permission for accessing App Tracking Transparency.
+   * App Tracking Transparency.
    */
   AppTrackingTransparency: {
-    pod: 'AppTrackingTransparency',
     usageKey: 'NSUserTrackingUsageDescription',
     purposeKey: undefined,
   },
   /**
-   * Permission for Bluetooth access.
+   * Bluetooth. Also writes `NSBluetoothPeripheralUsageDescription` with the same text.
    */
   Bluetooth: {
-    pod: 'Blueooth',
     usageKey: 'NSBluetoothAlwaysUsageDescription',
     purposeKey: undefined,
   },
   /**
-   * Permission for Bluetooth peripheral access.
-   */
-  BluetoothPeripheral: {
-    pod: 'Bluetooth',
-    usageKey: 'NSBluetoothPeripheralUsageDescription',
-    purposeKey: undefined,
-  },
-  /**
-   * Permission for accessing calendars.
+   * Full calendar access.
    */
   Calendars: {
-    pod: 'Calendars',
-    usageKey: 'NSCalendarsUsageDescription',
+    usageKey: 'NSCalendarsFullAccessUsageDescription',
     purposeKey: undefined,
   },
   /**
-   * Permission for accessing the camera.
+   * Write-only calendar access.
+   */
+  CalendarsWriteOnly: {
+    usageKey: 'NSCalendarsWriteOnlyAccessUsageDescription',
+    purposeKey: undefined,
+  },
+  /**
+   * Access to the camera.
    */
   Camera: {
-    pod: 'Camera',
     usageKey: 'NSCameraUsageDescription',
     purposeKey: undefined,
   },
   /**
-   * Permission for accessing contacts.
+   * Access to contacts.
    */
   Contacts: {
-    pod: 'Contacts',
     usageKey: 'NSContactsUsageDescription',
     purposeKey: undefined,
   },
   /**
-   * Permission for accessing Face ID.
+   * Face ID.
    */
   FaceID: {
-    pod: 'FaceID',
     usageKey: 'NSFaceIDUsageDescription',
     purposeKey: undefined,
   },
   /**
-   * Permission for accessing precise location.
+   * Access to temporary precise location.
    */
   LocationAccuracy: {
-    pod: 'LocationAccuracy',
     usageKey: 'NSLocationTemporaryUsageDescriptionDictionary',
     purposeKey: 'REQUIRED',
   },
   /**
-   * Permission for always accessing location.
+   * Access to location always.
    */
   LocationAlways: {
-    pod: 'LocationAlways',
     usageKey: 'NSLocationAlwaysAndWhenInUseUsageDescription',
     purposeKey: undefined,
   },
   /**
-   * Permission for accessing location when in use.
+   * Access to location when in use.
    */
   LocationWhenInUse: {
-    pod: 'LocationWhenInUse',
     usageKey: 'NSLocationWhenInUseUsageDescription',
     purposeKey: undefined,
   },
   /**
-   * Permission for accessing the media library.
+   * Access to the media library.
    */
   MediaLibrary: {
-    pod: 'MediaLibrary',
-    usageKey: undefined,
+    usageKey: 'NSAppleMusicUsageDescription',
     purposeKey: undefined,
   },
   /**
-   * Permission for accessing the microphone.
+   * Access to the microphone.
    */
   Microphone: {
-    pod: 'Microphone',
     usageKey: 'NSMicrophoneUsageDescription',
     purposeKey: undefined,
   },
   /**
-   * Permission for accessing motion activity.
+   * Access to motion activity.
    */
   Motion: {
-    pod: 'Motion',
     usageKey: 'NSMotionUsageDescription',
     purposeKey: undefined,
   },
   /**
-   * Permission for receiving notifications.
+   * Access to notifications.
    */
   Notifications: {
-    pod: 'Notifications',
     usageKey: undefined,
     purposeKey: undefined,
   },
   /**
-   * Permission for accessing the photo library.
+   * Access to the photo library.
    */
   PhotoLibrary: {
-    pod: 'PhotoLibrary',
     usageKey: 'NSPhotoLibraryUsageDescription',
     purposeKey: undefined,
   },
   /**
-   * Permission for adding photos to the photo library.
+   * Add-only photo library access.
    */
-  PhotoLibraryAdd: {
-    pod: 'PhotoLibraryAddOnly',
+  PhotoLibraryAddOnly: {
     usageKey: 'NSPhotoLibraryAddUsageDescription',
     purposeKey: undefined,
   },
   /**
-   * Permission for accessing reminders.
+   * Access to reminders.
    */
   Reminders: {
-    pod: 'Reminders',
     usageKey: 'NSRemindersFullAccessUsageDescription',
     purposeKey: undefined,
   },
   /**
-   * Permission for accessing Siri.
+   * Siri.
    */
   Siri: {
-    pod: 'Siri',
     usageKey: 'NSSiriUsageDescription',
     purposeKey: undefined,
   },
   /**
-   * Permission for speech recognition.
+   * Access to speech recognition.
    */
   SpeechRecognition: {
-    pod: 'SpeechRecognition',
     usageKey: 'NSSpeechRecognitionUsageDescription',
     purposeKey: undefined,
   },
-};
+  /**
+   * StoreKit. Shares its usage key with MediaLibrary.
+   */
+  StoreKit: {
+    usageKey: 'NSAppleMusicUsageDescription',
+    purposeKey: undefined,
+  },
+} as const;
 
 /**
  * Represents a set of Android permissions.
@@ -186,6 +175,7 @@ export const android = [
   'READ_MEDIA_AUDIO',
   'READ_MEDIA_IMAGES',
   'READ_MEDIA_VIDEO',
+  'READ_MEDIA_VISUAL_USER_SELECTED',
   'READ_PHONE_NUMBERS',
   'READ_PHONE_STATE',
   'READ_SMS',
@@ -201,3 +191,12 @@ export const android = [
   'WRITE_CONTACTS',
   'WRITE_EXTERNAL_STORAGE',
 ] as const;
+
+/**
+ * Android permissions outside the `android.permission` namespace.
+ */
+export const androidNamespace: Partial<
+  Record<(typeof android)[number], string>
+> = {
+  ADD_VOICEMAIL: 'com.android.voicemail.permission',
+};
