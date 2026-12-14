@@ -6,6 +6,8 @@
 
 import {type BuildConfig, fs, path} from '@brandingbrand/code-cli-kit';
 
+import {transformers} from '../src/transformers';
+import {utf8Transformer} from '../src/transformers/utf-8';
 import transform from '../src/transforms/0.82/android/proguard-rules-pro';
 
 const withRules = (proguardRules?: string[]): BuildConfig =>
@@ -30,6 +32,13 @@ describe('proguard-rules-pro', () => {
     expect(transform.__test.test('/x/android/lib/proguard-rules.pro')).toBe(
       false,
     );
+  });
+
+  it('is dispatched to the utf8 transformer', () => {
+    expect(
+      transformers.find(t => t.test.test('/x/android/app/proguard-rules.pro'))
+        ?.use,
+    ).toBe(utf8Transformer);
   });
 
   it('no-ops when rules unset', () => {
