@@ -72,7 +72,7 @@ When adding or updating dependencies in the new profile, follow the guidelines b
     - The version properties for these packages **should** use a caret (`^`) range specifier, and **should not** have a minimum patch version. (e.g., `^0.85.0`, **NOT** `0.85.5`).
 - ["React Native version dependent core packages"](#react-native-version-dependent-core-packages)
     - Use the [React Native Upgrade Helper] to identify any version changes for these packages.
-    - The `@react-native-community/cli*` packages **must** be updated to correspond to the new React Native version. The CLI is tightly coupled to the React Native version in which it supports. These packages should use a caret (`^`) range specifier, and not require a specific minor or patch version. (e.g., `^20.0.0`, **NOT** `20.0.2`).
+    - The `@react-native-community/cli*` packages **must** be updated to correspond to the new React Native version. The CLI is tightly coupled to the React Native version in which it supports. These packages should use a caret (`^`) range specifier, and not require a specific minor or patch version. (e.g., `^20.0.0`, **NOT** `20.0.2`). Use the [React Native CLI compatibility table] to find the CLI major for the new React Native version.
     - `react` is strictly version pinned by React Native. Refer to the [React Native Upgrade Helper] to determine the correct version for the new React Native version. This package **should not** use a range specifier, and must remain fixed.
 - ["3rd party packages"](#3rd-party-packages-required-or-supported-by-flagship-code-plugins)
     - Should be individually reviewed for updates which include support for the new React Native version.
@@ -314,4 +314,5 @@ If you believe a new package should be tracked through `code-plugin-verify-depen
 
 
 [React Native Upgrade Helper]: https://react-native-community.github.io/upgrade-helper/
+[React Native CLI compatibility table]: https://github.com/react-native-community/cli#compatibility
 
