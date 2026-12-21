@@ -106,4 +106,37 @@ export default {
       `$1${config.android.gradle.properties.hermesEnabled}`,
     );
   },
+
+  /**
+   * Updates the edgeToEdgeEnabled property in gradle.properties to enable/disable the new edge-to-edge display mode.
+   *
+   * @param content - The current content of gradle.properties file as a string
+   * @param config - Build configuration object containing Android settings
+   * @param config.android.gradle.properties.edgeToEdgeEnabled - Boolean flag indicating whether edge-to-edge mode should be enabled.
+   *                                                             If unset, the template's value is left as-is (`true` for RN 0.87+).
+   * @returns Updated gradle.properties content with modified edgeToEdgeEnabled setting
+   *
+   * @example
+   * ```ts
+   * // Example config object
+   * const config = {
+   *   android: {
+   *     gradle: {
+   *       properties: {
+   *         edgeToEdgeEnabled: true
+   *       }
+   *     }
+   *   }
+   * };
+   * ```
+   */
+  edgeToEdgeEnabled: (content: string, config: BuildConfig): string => {
+    if (config.android.gradle?.properties?.edgeToEdgeEnabled === undefined)
+      return content;
+    return string.replace(
+      content,
+      /(edgeToEdgeEnabled=).*/m,
+      `$1${!!config.android.gradle?.properties?.edgeToEdgeEnabled}`,
+    );
+  },
 };

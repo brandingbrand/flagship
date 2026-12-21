@@ -583,9 +583,10 @@ const PropertiesSchema = t.partial({
   /**
    * Optional flag to enable edge-to-edge display mode.
    *
-   * Supported in React Native 0.81 and higher.
+   * Supported in React Native 0.81 and higher. When unset, the RN template's
+   * value is kept: `false` for 0.81–0.86, `true` for 0.87+.
    *
-   * @default false
+   * @default template-dependent (`true` for 0.87+)
    */
   edgeToEdgeEnabled: t.boolean,
 
