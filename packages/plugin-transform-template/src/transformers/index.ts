@@ -35,7 +35,7 @@ import { utf8Transformer } from './utf-8';
  * @example
  * // Matches and transforms various source files and config files
  * {
- *   test: /(\.(java|mm|swift|properties|entitlements|xcprivacy|gradle)$|^Podfile$|^Gemfile$)/,
+ *   test: /(\.(java|kt|m|mm|swift|properties|entitlements|xcprivacy|gradle|pro)$|Podfile$|Gemfile$)/,
  *   use: utf8Transformer
  * }
  */
@@ -69,7 +69,7 @@ export const transformers = [
     use: stylesXmlTransformer,
   },
   {
-    test: /(\.(java|kt|m|mm|swift|properties|entitlements|xcprivacy|gradle)$|Podfile$|Gemfile$)/,
+    test: /(\.(java|kt|m|mm|swift|properties|entitlements|xcprivacy|gradle|pro)$|Podfile$|Gemfile$)/,
     use: utf8Transformer,
   },
 ];
