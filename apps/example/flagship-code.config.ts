@@ -50,7 +50,6 @@ export default defineConfig({
    * - permissions: Manages app permissions
    * - react-navigation: Configures native pieces for React Navigation
    * - monorepo: Provides example implementations
-   * - async-storage: TEMP Podfile patch for AsyncStorage iOS deployment target
    * @type {string[]}
    */
   plugins: [
@@ -60,6 +59,5 @@ export default defineConfig({
     '@brandingbrand/code-plugin-permissions',
     '@brandingbrand/code-plugin-react-navigation',
     '@brandingbrand/code-plugin-monorepo',
-    '@brandingbrand/code-plugin-async-storage',
   ],
 });

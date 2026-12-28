@@ -2664,14 +2664,13 @@ __metadata:
     "@brandingbrand/code-jest-config": "npm:*"
     "@brandingbrand/code-plugin-app-icon": "npm:*"
     "@brandingbrand/code-plugin-asset": "npm:*"
-    "@brandingbrand/code-plugin-async-storage": "link:./coderc/plugins/plugin-async-storage"
     "@brandingbrand/code-plugin-monorepo": "link:./coderc/plugins/plugin-monorepo"
     "@brandingbrand/code-plugin-permissions": "npm:*"
     "@brandingbrand/code-plugin-react-navigation": "npm:*"
     "@brandingbrand/code-plugin-splash-screen": "npm:*"
     "@brandingbrand/code-preset-react-native": "npm:*"
     "@brandingbrand/react-native-app-restart": "npm:^0.5.0"
-    "@react-native-async-storage/async-storage": "npm:^3.1.1"
+    "@react-native-async-storage/async-storage": "npm:^3.2.1"
     "@react-native-community/cli": "npm:20.2.0"
     "@react-native-community/cli-platform-android": "npm:20.2.0"
     "@react-native-community/cli-platform-ios": "npm:20.2.0"
@@ -2756,12 +2755,6 @@ __metadata:
   peerDependencies:
     "@brandingbrand/code-cli-kit": ^14.0.0
   languageName: unknown
-  linkType: soft
-
-"@brandingbrand/code-plugin-async-storage@link:./coderc/plugins/plugin-async-storage::locator=%40brandingbrand%2Fcode-example%40workspace%3Aapps%2Fexample":
-  version: 0.0.0-use.local
-  resolution: "@brandingbrand/code-plugin-async-storage@link:./coderc/plugins/plugin-async-storage::locator=%40brandingbrand%2Fcode-example%40workspace%3Aapps%2Fexample"
-  languageName: node
   linkType: soft
 
 "@brandingbrand/code-plugin-clean@npm:^1.0.0, @brandingbrand/code-plugin-clean@workspace:packages/plugin-clean":
@@ -3056,7 +3049,7 @@ __metadata:
   dependencies:
     "@brandingbrand/react-native-app-restart": "npm:>=0.5.0"
     "@changesets/cli": "npm:^2.27.1"
-    "@react-native-async-storage/async-storage": "npm:^3.1.1"
+    "@react-native-async-storage/async-storage": "npm:^3.2.1"
     "@repo/eslint-config": "npm:*"
     "@repo/typescript-config": "npm:*"
     husky: "npm:>=7"
@@ -4932,15 +4925,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@react-native-async-storage/async-storage@npm:^3.1.1":
-  version: 3.1.1
-  resolution: "@react-native-async-storage/async-storage@npm:3.1.1"
+"@react-native-async-storage/async-storage@npm:^3.2.1":
+  version: 3.2.1
+  resolution: "@react-native-async-storage/async-storage@npm:3.2.1"
   dependencies:
     idb: "npm:8.0.3"
   peerDependencies:
     react: "*"
     react-native: "*"
-  checksum: 10c0/20d34973b0a4d1acc133556c52daa59b9826f676abdc351f12c70feb4d557b66e279d1c880662bbfe037b7d79bf64fdee759a5217781c47cd20fd8ba0e0e1b24
+  checksum: 10c0/d20fcc2f0a764fa739ff07cb95e5cb9279a4f20dc747f7090bcfbc6a730f655b4aa2c26303a83499458849b0835013a9d33c500c62d649f679f50b08a7698367
   languageName: node
   linkType: hard
 
