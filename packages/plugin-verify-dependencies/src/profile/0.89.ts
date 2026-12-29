@@ -2,18 +2,9 @@ import type {DependencyProfile} from '../types';
 
 import {default as profile088} from './0.88';
 
-/**
- * cli >=21 depends on cli-platform-android/ios directly (template no longer
- * lists them), so drop the entries inherited from 0.82.
- */
-const {
-  '@react-native-community/cli-platform-android': _cliPlatformAndroid,
-  '@react-native-community/cli-platform-ios': _cliPlatformIos,
-  ...inherited
-} = profile088;
 
 export default {
-  ...inherited,
+  ...profile088,
   /**
    * React Native core package configuration
    * @property {string} version - The semantic version requirement
@@ -96,4 +87,18 @@ export default {
     version: '^21.0.0',
     devOnly: true,
   },
+
+  /**
+   * Moving forward, the CLI platform-specific packages for Android and iOS should not be included directly as dependencies, so we are banning their use here.
+   */
+  '@react-native-community/cli-platform-android': {
+    version: '1000.0.0',
+    devOnly: true,
+    banned: true
+  },
+  '@react-native-community/cli-platform-ios': {
+    version: '1000.0.0',
+    devOnly: true,
+    banned: true
+  }
 } satisfies DependencyProfile;
