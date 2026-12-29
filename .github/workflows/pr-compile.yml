@@ -41,7 +41,7 @@ jobs:
 
   ios:
     if: github.actor != 'dependabot[bot]'
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 45
 
     steps:
