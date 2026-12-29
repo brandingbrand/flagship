@@ -1,6 +1,11 @@
 import * as version from '../version';
 
 import path082 from './0.82';
+import path088 from './0.88';
+
+type Path = typeof path082 & {
+  ios: Partial<Pick<(typeof path088)['ios'], 'sceneDelegate'>>;
+};
 
 /**
  * A version-aware path module that provides filesystem path utilities specific to React Native versions.
@@ -9,6 +14,7 @@ import path082 from './0.82';
  *
  * @remarks
  * 0.82 is the base: Kotlin on Android, Swift AppDelegate on iOS.
+ * 0.88 adds `ios.sceneDelegate` (UIScene template); undefined below 0.88.
  *
  * @example
  * ```ts
@@ -25,4 +31,5 @@ import path082 from './0.82';
  */
 export default version.select({
   '0.82': path082,
-}) as typeof path082;
+  '0.88': path088,
+}) as Path;
