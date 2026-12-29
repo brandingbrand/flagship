@@ -78,6 +78,20 @@ export default {
     devOnly: true,
   },
   /**
+   * React Native Community CLI plugin configuration
+   *
+   * As of React Native 0.89, this package must be listed in project's `devDependencies` for CLI to detect it.
+   * @property {string} version - The semantic version requirement
+   * @property {boolean} required - Indicates this is a required dependency
+   * @property {boolean} devOnly - Indicates this is a development-only dependency
+   * @see {@link https://github.com/react/react-native/blob/main/packages/community-cli-plugin}
+   */
+  '@react-native/community-cli-plugin': {
+    version: '^0.89.0',
+    required: true,
+    devOnly: true,
+  },
+  /**
    * React Native CLI Core package configuration
    * @property {string} version - The semantic version requirement
    * @property {boolean} devOnly - Indicates this is a development-only dependency
