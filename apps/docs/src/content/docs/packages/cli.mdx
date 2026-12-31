@@ -169,9 +169,9 @@ This behavior is implemented because when verbose is disabled, third-party scrip
 
 This option is particularly relevant for tty terminals, such as those used in continuous integration (CI) environments.
 
-### plugin
+### generate-plugin
 
-The `plugin` command is a pivotal tool for effortlessly creating new plugins. Tailored to facilitate the initiation of extended native code alterations beyond what Flagship Code offers, it provides a robust starting point. Not only does it furnish a foundation for source code, but it also furnishes a template for unit testing. This ensures thorough testing of plugins against real native iOS and Android projects, enhancing their reliability and robustness.
+The `generate-plugin` command is a pivotal tool for effortlessly creating new plugins. Tailored to facilitate the initiation of extended native code alterations beyond what Flagship Code offers, it provides a robust starting point. Not only does it furnish a foundation for source code, but it also furnishes a template for unit testing. This ensures thorough testing of plugins against real native iOS and Android projects, enhancing their reliability and robustness.
 
 Here is an example on how to execute the command:
 
@@ -179,28 +179,28 @@ Here is an example on how to execute the command:
 <TabItem label="yarn">
 
 ```sh
-yarn flagship-code plugin plugin-vision-camera
+yarn flagship-code generate-plugin plugin-vision-camera
 ```
 
 </TabItem>
 <TabItem label="npm">
 
 ```sh
-npx flagship-code plugin plugin-vision-camera
+npx flagship-code generate-plugin plugin-vision-camera
 ```
 
 </TabItem>
 <TabItem label="pnpm">
 
 ```sh
-pnpx flagship-code plugin plugin-vision-camera
+pnpx flagship-code generate-plugin plugin-vision-camera
 ```
 
 </TabItem>
 <TabItem label="bun">
 
 ```sh
-bunx flagship-code plugin plugin-vision-camera
+bunx flagship-code generate-plugin plugin-vision-camera
 ```
 
 </TabItem>
@@ -210,13 +210,41 @@ Upon execution with the provided options, the command will generate a new plugin
 
 You can pass the following options to the `plugin` command.
 
-#### `args[0]`
+#### `<plugin-name>`
 
 **type:** `string`
 
 _required_
 
 The designated name for the generated plugin serves as both the directory name within the specified `pluginPath` in `flagship-code.config.ts` and the linked name in your `package.json` and `flagship-code.config.ts`. This name must comply with the package naming convention without project scoping.
+
+#### `log-level`
+
+**type:** `error | warn | info | log | debug`
+
+**default**: `info`
+
+_optional_
+
+The `--log-level` option allows you to control the verbosity of the CLI's output by specifying the level of detail you want in the logs. The available options are as follows, in increasing order of verbosity:
+
+    - error: Logs only error messages.
+    - warn: Logs warnings and errors.
+    - info: Logs informational messages, warnings, and errors.
+    - log: Logs general messages, informational messages, warnings, and errors.
+    - debug: Logs all messages, including debug information, general messages, informational messages, warnings, and errors.
+
+Each level includes all the log messages from the levels to its left. For example, selecting warn will include both warnings and errors, while selecting debug will include all log messages.
+
+#### `verbose`
+
+**type:** `boolean`
+
+**default:** `false`
+
+_optional_
+
+Since detailed logging is always enabled on this option, `--verbose` acts as a shortcut to `--log-level=debug` for this command.
 
 ### align-deps
 
@@ -255,7 +283,7 @@ bunx flagship-code align-deps --profile 0.82
 </TabItem>
 </Tabs>
 
-You can pass the following options to the `prebuild` command.
+You can pass the following options to the `align-deps` command.
 
 #### `profile`
 
@@ -284,3 +312,31 @@ _optional_
 The `--fix` argument enables the align-deps command to automatically apply the necessary changes to your `package.json` file. When this argument is used, the command will update the `dependencies` and `devDependencies` in your package.json to align with the correct versions specified by the selected profile.
 
 Without `--fix`, the command will only display the required changes without making any modifications to your `package.json`. Use this option to streamline the process of keeping your `dependencies` in sync with the chosen React Native profile.
+
+#### `log-level`
+
+**type:** `error | warn | info | log | debug`
+
+**default**: `info`
+
+_optional_
+
+The `--log-level` option allows you to control the verbosity of the CLI's output by specifying the level of detail you want in the logs. The available options are as follows, in increasing order of verbosity:
+
+    - error: Logs only error messages.
+    - warn: Logs warnings and errors.
+    - info: Logs informational messages, warnings, and errors.
+    - log: Logs general messages, informational messages, warnings, and errors.
+    - debug: Logs all messages, including debug information, general messages, informational messages, warnings, and errors.
+
+Each level includes all the log messages from the levels to its left. For example, selecting warn will include both warnings and errors, while selecting debug will include all log messages.
+
+#### `verbose`
+
+**type:** `boolean`
+
+**default:** `false`
+
+_optional_
+
+Since detailed logging is always enabled on this option, `--verbose` acts as a shortcut to `--log-level=debug` for this command.
