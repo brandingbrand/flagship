@@ -1,9 +1,7 @@
 import {AlignDepsOptions, logger} from '@brandingbrand/code-cli-kit';
 
-import {loadPlugin} from '../core/config/flagshipConfig';
 import {globalEmitter} from '../core';
-
-import {renderStatus} from '@/ui/progressRenderer';
+import {loadPlugin} from '../core/config/flagshipConfig';
 
 /**
  * Executes the align-deps process to verify and optionally fix dependency versions.
@@ -40,7 +38,6 @@ import {renderStatus} from '@/ui/progressRenderer';
  * ```
  */
 export async function executeAlignDeps(options: AlignDepsOptions) {
-  let statusPromise = null;
   const verifyDepsPlugin = await loadPlugin(
     '@brandingbrand/code-plugin-verify-dependencies',
     process.cwd(),
@@ -49,12 +46,12 @@ export async function executeAlignDeps(options: AlignDepsOptions) {
   if (!verifyDepsPlugin) {
     throw new Error('Verify dependencies plugin not found');
   }
-  statusPromise = renderStatus({
-    numberOfPlugins: 1,
-    cmd: 'align-deps',
-  });
 
-  logger.pause();
+  logger.setLogLevel(
+    options.verbose
+      ? logger.LogLevel.Debug
+      : logger.getLogLevelFromString(options.logLevel)
+  );
   await logger.printCmdOptions(options, 'align-deps');
 
   try {
@@ -66,7 +63,7 @@ export async function executeAlignDeps(options: AlignDepsOptions) {
     }
 
     logger.info(
-      `Dependency verification completed ${options.fix ? 'and fixed' : ''}`,
+      `Dependency verification completed ${options.fix ? 'and package.json fixed' : ''}`,
       'align-deps',
     );
   } catch (error) {
@@ -78,8 +75,5 @@ export async function executeAlignDeps(options: AlignDepsOptions) {
     await logger.flush();
     logger.resume();
     globalEmitter.emit('onEnd');
-    if (statusPromise) {
-      await statusPromise;
-    }
   }
 }

@@ -44,12 +44,18 @@ export async function generatePlugin(str: string, options: GenerateOptions) {
     throw new Error('Generate Plugin plugin not found');
   }
 
-  statusPromise = renderStatus({
-    numberOfPlugins: 1,
-    cmd: 'align-deps',
-  });
-
-  logger.pause();
+  logger.setLogLevel(logger.getLogLevelFromString(options.logLevel));
+  if (!options.verbose) {
+    statusPromise = renderStatus({
+      numberOfPlugins: 1,
+      cmd: 'generate-plugin',
+    });
+    logger.debug(
+      'Running in non-verbose mode - pausing detailed output',
+      'generate-plugin',
+    );
+    logger.pause();
+  }
   await logger.printCmdOptions(options, 'generate-plugin');
 
   try {
@@ -66,7 +72,7 @@ export async function generatePlugin(str: string, options: GenerateOptions) {
       globalEmitter.emit('onRun');
     }
   } catch (error) {
-    logger.error('Failed to verify dependencies', 'generate-plugin');
+    logger.error('Failed to generate plugin template', 'generate-plugin');
     await logger.flush();
     globalEmitter.emit('onError');
     process.exit(1);

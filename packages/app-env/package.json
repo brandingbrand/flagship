@@ -42,7 +42,7 @@
   },
   "devDependencies": {
     "@babel/core": "7.25.2",
-    "@react-native/typescript-config": "~0.82.1",
+    "@react-native/typescript-config": "^0.89.0",
     "@repo/eslint-config": "*",
     "@repo/typescript-config": "*",
     "@types/babel__core": "^7.20.5",

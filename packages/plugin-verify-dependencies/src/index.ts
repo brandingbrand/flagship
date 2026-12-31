@@ -32,13 +32,14 @@ async function getPackageJson(
       }
       currentDir = path.dirname(currentDir);
     }
-    logger.error(`Could not find package.json for ${packageName}`);
+    // signal null without reporting error if package isn't found. let caller handle it.
     return null;
   } catch (error) {
     logger.error(
-      `Error retrieving package.json for ${packageName}:`,
-      error as any,
+      `Error retrieving package.json for ${packageName}`,
+      'verify-deps',
     );
+    logger.error(error as any, 'verify-deps');
     return null;
   }
 }
@@ -66,20 +67,22 @@ function updateDependency(
   const key = getPackageKey(profile.devOnly);
   pkgJson[key] = pkgJson[key] || {};
   pkgJson[key][packageName] = profile.updateVersion ?? profile.version;
+  logger.info(`Set ${packageName} to version ${pkgJson[key][packageName]} in ${key}`, 'verify-deps');
+  // As a safety, remove from the dependency type it shouldn't belong to.
+  const inverseKey = getPackageKey(!profile.devOnly);
+  delete pkgJson[inverseKey]?.[packageName];
 }
 
 function removeDependency(pkgJson: PackageJsonType, packageName: string): void {
   if (pkgJson.dependencies && packageName in pkgJson.dependencies) {
     delete pkgJson.dependencies[packageName];
+    logger.info(`Removed dependency ${packageName} from dependencies`, 'verify-deps');
   }
   if (pkgJson.devDependencies && packageName in pkgJson.devDependencies) {
     delete pkgJson.devDependencies[packageName];
+    logger.info(`Removed dependency ${packageName} from devDependencies`, 'verify-deps');
   }
 }
-
-const satisfies = (installed: string, range: string): boolean => {
-  return semver.satisfies(installed, range);
-};
 
 export default definePlugin<{}, AlignDepsOptions>({
   common: async (_: any, options: AlignDepsOptions): Promise<void> => {
@@ -89,28 +92,46 @@ export default definePlugin<{}, AlignDepsOptions>({
       await fs.readFile(rootPkgPath, 'utf-8'),
     );
 
-    const rootDeps: Record<string, unknown> = {
-      ...rootPkgJson.dependencies,
-      ...rootPkgJson.devDependencies,
-    };
 
-    logger.info(`Verifying project dependencies using React Native profile...`);
+    function getDeclaredVersion(
+      packageName: string,
+    ): unknown {
+      const isDevOnly = !!rnProfile[packageName]?.devOnly;
+      return rootPkgJson[getPackageKey(isDevOnly)]?.[packageName]
+        ?? rootPkgJson[getPackageKey(!isDevOnly)]?.[packageName];
+    }
+
+    function isDeclared(
+      packageName: string,
+    ): boolean {
+      return Boolean(getDeclaredVersion(packageName));
+    }
+
+    logger.info(`Verifying project dependencies for React Native version: ${options.profile}`, 'verify-deps');
+
+    for (const [depName, depConfig] of Object.entries(rnProfile)) {
+      if (!semver.validRange(depConfig.version)) {
+        throw new Error(
+          `Invalid version range in profile for '${depName}'. Please report this as a bug.`,
+        );
+      }
+    }
 
     // First handle capabilities for required or existing dependencies
-    for (const [packageName, depConfig] of Object.entries(rnProfile)) {
-      const config = depConfig;
+    for (const [depName, depConfig] of Object.entries(rnProfile)) {
       // Only process capabilities if the package is required or already exists
       if (
-        config.capabilities?.length &&
-        (config.required || rootDeps[packageName])
+        depConfig.capabilities?.length &&
+        (depConfig.required || isDeclared(depName))
       ) {
-        for (const capability of config.capabilities) {
+        logger.debug(`Checking capabilities of '${depName}'`, 'verify-deps');
+        for (const capability of depConfig.capabilities) {
           const capabilityConfig = rnProfile[
             capability
           ];
-          if (capabilityConfig && !rootDeps[capability]) {
+          if (capabilityConfig && !isDeclared(capability)) {
             logger.warn(
-              `Missing capability ${capability} required by ${packageName}`,
+              `Missing capability '${capability}' required by '${depName}'`,
               'verify-deps',
             );
             if (options.fix) {
@@ -118,10 +139,6 @@ export default definePlugin<{}, AlignDepsOptions>({
                 rootPkgJson,
                 capability,
                 capabilityConfig,
-              );
-              logger.info(
-                `Added ${capability} with version ${capabilityConfig.version}`,
-                'verify-deps',
               );
             }
           }
@@ -131,71 +148,124 @@ export default definePlugin<{}, AlignDepsOptions>({
 
     // Then handle regular dependency checks
     for (const [depName, depConfig] of Object.entries(rnProfile)) {
-      if (!rootDeps[depName]) {
-        logger.debug(
-          `Skipping ${depName} - not found in root dependencies`,
-        );
-        continue;
-      }
-
       try {
-        logger.debug(`Checking package: ${depName}`);
+        logger.debug(`Checking package: '${depName}'`, 'verify-deps');
+
+        if (!isDeclared(depName)) {
+          if (depConfig.required) {
+            logger.warn(`Missing required dependency '${depName}'.`, 'verify-deps');
+            if (options.fix) {
+              updateDependency(rootPkgJson, depName, depConfig);
+            }
+          }
+
+          continue;
+        }
+
+        if (depConfig.banned) {
+          logger.warn(`Found disallowed package '${depName}'.`, 'verify-deps');
+          if (options.fix) {
+            removeDependency(rootPkgJson, depName);
+          }
+
+          continue;
+        }
+
+        const expectedKey = getPackageKey(depConfig.devOnly);
+        const otherKey = getPackageKey(!depConfig.devOnly);
+
+        const sectionMismatch =
+          !rootPkgJson[expectedKey]?.[depName]
+          || Boolean(rootPkgJson[otherKey]?.[depName]);
+        if (sectionMismatch) {
+          logger.warn(
+            `Expected '${depName}' to be declared as '${expectedKey}', but found in '${otherKey}'.`,
+            'verify-deps',
+          );
+        }
+
+        const declaredVersion = getDeclaredVersion(depName);
+        const declaredRange = typeof declaredVersion === 'string'
+          ? semver.validRange(declaredVersion)
+          : null;
+        // validRange check for the profile before dependency checks ensure this will return non-null
+        const profileRange = semver.validRange(depConfig.version)!;
+
+        const rangeMismatch = declaredRange && !semver.subset(declaredRange, profileRange);
+        if (rangeMismatch) {
+          logger.warn(
+            `Dependency range mismatch for '${depName}': expected '${depConfig.version}', found '${String(declaredVersion)}'.`,
+            'verify-deps',
+          );
+        }
+
         const depPkgData = await getPackageJson(depName);
         const installedVersion = depPkgData?.version;
         const coercedInstalledVersion = installedVersion
           ? semver.coerce(installedVersion)?.version
           : null;
+        if (!coercedInstalledVersion) {
+          logger.warn(
+            `Unable to determine installed version for '${depName}'. Ensure 'node_modules' is up to date.`,
+            'verify-deps',
+          );
+        }
 
-        if (
-          installedVersion &&
+        const versionMismatch = installedVersion &&
           coercedInstalledVersion &&
-          !satisfies(
+          !semver.satisfies(
             coercedInstalledVersion,
             depConfig.version,
-          )
-        ) {
+          );
+
+        if (versionMismatch) {
           logger.warn(
-            `Dependency version mismatch for ${depName}: expected ${depConfig.version
-            }, found ${installedVersion}. Updating...`,
-          );
-          updateDependency(
-            rootPkgJson,
-            depName,
-            depConfig,
+            `Dependency version mismatch for '${depName}': expected '${depConfig.version}', found '${installedVersion}'.`,
+            'verify-deps',
           );
         }
 
-        if (depConfig.banned) {
-          logger.warn(`Banned package found: ${depName}. Removing...`);
-          removeDependency(rootPkgJson, depName);
+        if (sectionMismatch || rangeMismatch || versionMismatch) {
+          if (options.fix) {
+            updateDependency(
+              rootPkgJson,
+              depName,
+              depConfig,
+            );
+          }
+        } else {
+
+          logger.debug(`Project satisfies requirement for '${depName}': '${depConfig.version}'`, 'verify-deps');
         }
 
-        if (depConfig.required && !installedVersion) {
-          logger.warn(`Required dependency missing: ${depName}.`);
-          updateDependency(
-            rootPkgJson,
-            depName,
-            depConfig,
-          );
-        }
       } catch (error) {
         logger.error(
           `Error checking package: ${depName} - ${(error as any).message}`,
+          'verify-deps',
         );
       }
     }
 
-    logger.info('Dependency verification and update complete.');
 
     if (options.fix) {
+      // sort dependencies and add trailing newline to align with yarn's formatting
+      rootPkgJson.dependencies = Object.fromEntries(
+        Object.entries(rootPkgJson.dependencies || {}).sort(([a], [b]) => a.localeCompare(b))
+      );
+      rootPkgJson.devDependencies = Object.fromEntries(
+        Object.entries(rootPkgJson.devDependencies || {}).sort(([a], [b]) => a.localeCompare(b))
+      );
+      const pkgJsonStr = JSON.stringify(rootPkgJson, null, 2) + '\n';
+
       await fs.writeFile(
         rootPkgPath,
-        JSON.stringify(rootPkgJson, null, 2),
+        pkgJsonStr,
         'utf-8',
       );
-      logger.info('package.json has been saved with updated dependencies.');
+      logger.info('Dependency verification and package.json update complete.', 'verify-deps');
     } else {
-      logger.info('Dry-run mode: package.json was not saved.');
+      logger.info(`Dependency verification complete.`, 'verify-deps');
     }
+
   },
 });
