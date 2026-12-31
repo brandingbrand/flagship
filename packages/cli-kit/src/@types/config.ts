@@ -56,6 +56,8 @@ export type Plugin<T> = {
 type Options = {
   /** Log levels */
   logLevel: 'debug' | 'log' | 'info' | 'warn' | 'error';
+  /** Indicates whether to display verbose output. */
+  verbose: boolean;
 };
 
 /**
@@ -70,8 +72,6 @@ export type PrebuildOptions = {
   env: string;
   /** Indicates whether it's a release build. */
   release: boolean;
-  /** Indicates whether to display verbose output. */
-  verbose: boolean;
   /** The target platform for prebuilding. */
   platform: 'ios' | 'android' | 'native';
 } & Options;
@@ -119,10 +119,11 @@ export type AlignDepsOptions = {
     | '0.85'
     | '0.86'
     | '0.87'
-    | '0.88';
+    | '0.88'
+    | '0.89';
 
   /**
    * The cli command.
    */
   command: string;
-};
+} & Options;

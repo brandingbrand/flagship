@@ -27,6 +27,7 @@ export const constants = {
     '0.86',
     '0.87',
     '0.88',
+    '0.89',
   ] as const,
 
   /** Default logging level if none specified */

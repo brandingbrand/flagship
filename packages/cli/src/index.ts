@@ -30,6 +30,18 @@ const {
  * @property {boolean} verbose - Whether to show detailed stdout output
  */
 
+const logLevelOption = new Option(
+  '-l --log-level [logLevel]',
+  `${LOG_LEVEL_CHOICES.join(', ')} log levels.`,
+)
+  .choices(LOG_LEVEL_CHOICES)
+  .default(DEFAULT_LOG_LEVEL);
+
+const verboseOption = new Option(
+  '--verbose',
+  'Show detailed output.'
+).default(false);
+
 // Initialize main program
 const program: Command = new Command()
   .name(CLI_NAME)
@@ -45,20 +57,16 @@ program
       .choices(RN_PROFILE_CHOICES)
       .makeOptionMandatory(),
   )
+  .addOption(logLevelOption)
+  .addOption(verboseOption)
   .option('--f, --fix [fix]', 'Fix package.json dependencies.', false)
   .action(executeAlignDeps);
 
 program
   .command('generate-plugin')
   .description('generate a plugin')
-  .addOption(
-    new Option(
-      '-l --log-level [logLevel]',
-      'debug, log, info, warn, error log levels.',
-    )
-      .choices(LOG_LEVEL_CHOICES)
-      .default(DEFAULT_LOG_LEVEL),
-  )
+  .addOption(logLevelOption)
+  .addOption(verboseOption)
   .argument('<string>', 'path of generated plugin')
   .action(generatePlugin);
 
@@ -77,16 +85,9 @@ program
       .choices(PLATFORM_CHOICES)
       .default(DEFAULT_PLATFORM),
   )
-  .addOption(
-    new Option(
-      '-l --log-level [logLevel]',
-      'debug, log, info, warn, error log levels.',
-    )
-      .choices(LOG_LEVEL_CHOICES)
-      .default(DEFAULT_LOG_LEVEL),
-  )
+  .addOption(logLevelOption)
+  .addOption(verboseOption)
   .option('-r, --release', 'Bundle only specified environment.', false)
-  .option('--verbose', 'Show stdout.', false)
   .action(executePrebuild);
 
 /**

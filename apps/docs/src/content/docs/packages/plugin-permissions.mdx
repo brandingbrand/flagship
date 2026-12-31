@@ -144,28 +144,53 @@ Optional iOS permissions configuration.
 
 _required_
 
-The permission key for the iOS permission.
+The `react-native-permissions` iOS handler name, as passed to `setup_permissions`. Prebuild fails if the installed `react-native-permissions` does not ship it.
+
+| `permission` | Info.plist key written from `text` |
+| --- | --- |
+| `AppTrackingTransparency` | `NSUserTrackingUsageDescription` |
+| `Bluetooth` | `NSBluetoothAlwaysUsageDescription`, `NSBluetoothPeripheralUsageDescription` |
+| `Calendars` | `NSCalendarsFullAccessUsageDescription` |
+| `CalendarsWriteOnly` | `NSCalendarsWriteOnlyAccessUsageDescription` |
+| `Camera` | `NSCameraUsageDescription` |
+| `Contacts` | `NSContactsUsageDescription` |
+| `FaceID` | `NSFaceIDUsageDescription` |
+| `LocationAccuracy` | `NSLocationTemporaryUsageDescriptionDictionary` (keyed by `purposeKey`) |
+| `LocationAlways` | `NSLocationAlwaysAndWhenInUseUsageDescription` |
+| `LocationWhenInUse` | `NSLocationWhenInUseUsageDescription` |
+| `MediaLibrary` | `NSAppleMusicUsageDescription` |
+| `Microphone` | `NSMicrophoneUsageDescription` |
+| `Motion` | `NSMotionUsageDescription` |
+| `Notifications` | none |
+| `PhotoLibrary` | `NSPhotoLibraryUsageDescription` |
+| `PhotoLibraryAddOnly` | `NSPhotoLibraryAddUsageDescription` |
+| `Reminders` | `NSRemindersFullAccessUsageDescription` |
+| `Siri` | `NSSiriUsageDescription` |
+| `SpeechRecognition` | `NSSpeechRecognitionUsageDescription` |
+| `StoreKit` | `NSAppleMusicUsageDescription` |
 
 ###### `text`
 
 **type:** `string`
 
-Optional text providing additional information about the permission. This property is required if the usageKey for the permission is defined.
+The usage description. Required, and must not be blank, for every permission with an Info.plist key above. `MediaLibrary` and `StoreKit` share a key, so if both are listed their `text` must match.
 
 ###### `purposeKey`
 
 **type:** `string`
 
-Optional purpose key for the permission. This property is required if the purposeKey for the permission is defined.
+_required for `LocationAccuracy`_
+
+The key under `NSLocationTemporaryUsageDescriptionDictionary`, passed to `requestLocationAccuracy({purposeKey})`.
 
 ##### `codePluginPermissions.plugin.android`
 
 **type:** [PermissionsAndroid](#permissionsandroid)
 
-Optional iOS permissions configuration.
+Optional Android permissions configuration.
 
 ##### `PermissionsAndroid`
 
 **type:** `string[]`
 
-The list of permission keys for the Android permission.
+The list of Android permission names, written to `AndroidManifest.xml` as `android.permission.<NAME>` (`ADD_VOICEMAIL` as `com.android.voicemail.permission.ADD_VOICEMAIL`).
