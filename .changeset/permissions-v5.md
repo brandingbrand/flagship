@@ -12,6 +12,7 @@ Breaking:
 - iOS `PhotoLibraryAdd` renamed `PhotoLibraryAddOnly`.
 - iOS `Calendars` writes `NSCalendarsFullAccessUsageDescription` (was `NSCalendarsUsageDescription`).
 - iOS `MediaLibrary` now requires `text` (`NSAppleMusicUsageDescription`).
+- iOS `LocationAccuracy` now requires `purposeKey`; duplicate entries with differing purpose keys or text now throw.
 - Prebuild throws on an iOS permission unknown to the installed react-native-permissions (setup.rb only warned and skipped).
 - Prebuild throws on missing, empty or whitespace-only `text`, and on differing `text` for a shared key (`MediaLibrary` and `StoreKit`).
 
